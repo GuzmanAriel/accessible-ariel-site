@@ -1,0 +1,81 @@
+export const features = [
+  {
+    id: "container-queries",
+    browsers: ["106+", "106+", "110+", "16+"],
+    name: "Container queries",
+    short: "Resize a card",
+    time: 105,
+    test: "(container-type: inline-size)",
+    mdn: "Guides/Containment/Container_queries",
+    prompt:
+      "Drag the slider across the breakpoint. Watch the artwork move beside the text while the browser window stays the same size.",
+    use: "Give authors one resource card they can drop into a sidebar or a wide content area.",
+    tip: "Keep the reading order logical in both layouts. Try zooming in and letting the text wrap.",
+  },
+  {
+    id: "gap-decorations",
+    browsers: ["149+", "149+", "Limited", "Limited"],
+    name: "Gap decorations",
+    short: "Draw grid dividers",
+    time: 334,
+    test: "(row-rule: 2px solid blue) and (column-rule: 2px solid blue)",
+    mdn: "Reference/Properties/row-rule",
+    prompt:
+      "Choose which gaps get a line, then resize the grid. The dividers follow the rows and columns.",
+    use: "Divide a responsive list of resources without tracking the last item in each row.",
+    tip: "Keep headings and spacing meaningful even when the lines disappear.",
+  },
+  {
+    id: "has",
+    browsers: ["105+", "105+", "121+", "15.4+"],
+    name: ":has()",
+    short: "Style a checked label",
+    time: 562,
+    test: "selector(.chip:has(input:checked))",
+    mdn: "Reference/Selectors/:has",
+    prompt:
+      "Select a topic, then switch between Before and After. The checkbox holds the state. CSS styles its label.",
+    use: "Highlight the filters a reader has selected without keeping a second class in sync.",
+    tip: "Tab to a checkbox and press Space. The native checkmark still communicates selection without color.",
+  },
+  {
+    id: "contrast-color",
+    browsers: ["147+", "147+", "146+", "26+"],
+    name: "contrast-color()",
+    short: "Test your own colors",
+    time: 824,
+    test: "(color: contrast-color(blue))",
+    mdn: "Reference/Values/color_value/contrast-color",
+    prompt:
+      "Try yellow with white text, then let CSS choose black or white. Pick a custom background and check the measured result.",
+    use: "Choose text for a badge when a content author controls the background.",
+    tip: "Check the actual rendered pair. Images, transparency and gradients need separate testing.",
+  },
+  {
+    id: "interpolate-size",
+    browsers: ["129+", "129+", "Limited", "Limited"],
+    name: "interpolate-size",
+    short: "Animate to auto",
+    time: 1107,
+    test: "(interpolate-size: allow-keywords)",
+    mdn: "Reference/Properties/interpolate-size",
+    prompt:
+      "Open More filters. Add a few options, then close and reopen the panel to see how its natural height changes.",
+    use: "Expand an unknown amount of content without measuring it or guessing a maximum height.",
+    tip: "Respect reduced motion and keep collapsed controls out of the tab order with inert.",
+  },
+  {
+    id: "anchor-positioning",
+    browsers: ["129+", "129+", "147+", "26+"],
+    name: "Anchor positioning",
+    short: "Flip a popover",
+    time: 1433,
+    test: "(position-area: bottom) and (position-try-fallbacks: flip-block)",
+    mdn: "Guides/Anchor_positioning/Using",
+    prompt:
+      "Open Details, then move the button to the bottom. Compare the centered popover, the clipped placement and the automatic flip.",
+    use: "Keep short explanations next to the button that opened them, even near a viewport edge.",
+    tip: "Try Escape to dismiss the native popover. Keep essential information available without hovering.",
+  },
+] as const;
+export type Feature = (typeof features)[number];

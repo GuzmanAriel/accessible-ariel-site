@@ -21,7 +21,7 @@ export default function Tutorials() {
           <div className="container">
             <div className="intro">
               <div className="heading">
-                <h1 className="wow zoomIn">
+                <h1>
                   <span className="name">Tutorials</span>
                 </h1>
                 <div className="separator"></div>
@@ -46,10 +46,10 @@ export default function Tutorials() {
             <div className="tutorial">
               {tutorialsData.tutorials.map((tutorial) => (
                 <div className="tutorial-item" key={tutorial.title}>
-                  <div className="icon-b wow bounceIn">
+                  <div className="icon-b">
                     <i className={tutorial.icon}></i>
                   </div>
-                  <div className="tutorial-item-inner wow bounceInRight">
+                  <div className="tutorial-item-inner">
                     <h3>{tutorial.title}</h3>
                     <p>{tutorial.description}</p>
                     <div className="tutorial-actions">
@@ -58,7 +58,7 @@ export default function Tutorials() {
                         href={tutorial.rulesLink.href}
                         aria-label={tutorial.rulesLink.ariaLabel}
                       >
-                        Read The Rules
+                        {tutorial.rulesLink.label ?? "Read The Rules"}
                       </a>
                       {tutorial.youTubeLink && (
                         <a

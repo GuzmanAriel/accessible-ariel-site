@@ -1,6 +1,17 @@
 {
   "tutorials": [
     {
+      "title": "The State of CSS 2026",
+      "description": "Resize a card, test your own colors, and make a popover flip. Try six modern CSS features with interactive demos and copyable HTML and CSS.",
+      "icon": "fa-brands fa-css3-alt",
+      "rulesLink": {
+        "href": "/tutorials/state-of-css-2026",
+        "ariaLabel": "Explore the six State of CSS 2026 demos",
+        "label": "Explore Demos"
+      },
+      "youTubeLink": null
+    },
+    {
       "title": "10 ARIA Attributes You'll Use Most in Forms",
       "description": "A rapid-fire reference guide to the ARIA attributes that come up constantly in form work — aria-label, aria-describedby, aria-invalid, aria-live, and more. Each entry covers what it does and when to reach for it, with a code example.",
       "icon": "fa-solid fa-list-check",

@@ -29,7 +29,7 @@ export interface TutorialMetadata {
 
 export interface Tutorial {
   metadata: TutorialMetadata;
-  rules: TutorialRule[];
-  checklist: TutorialChecklistItem[];
-  demos: DemoEntry[];
+  rules?: TutorialRule[];
+  checklist?: TutorialChecklistItem[];
+  demos?: DemoEntry[];
 }

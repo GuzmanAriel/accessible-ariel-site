@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import type { ComponentType } from "react";
 
 import type { Tutorial } from "@/types/tutorial";
+import CssLab from "@/components/css-lab/CssLab";
+import tutorialsData from "@/content/tutorials.json";
 import Accordion from "@/components/Accordion";
 import TutorialHeader from "@/components/TutorialHeader";
 import SectionHeading from "@/components/SectionHeading";
@@ -17,15 +19,16 @@ const contentDir = join(process.cwd(), "src/content");
 // ─── Static params ────────────────────────────────────────────────────────────
 
 export function generateStaticParams() {
-  const { tutorials } = JSON.parse(readFileSync(join(contentDir, "tutorials.json"), "utf-8")) as {
-    tutorials: { rulesLink: { href: string } }[];
-  };
-  return tutorials.map(({ rulesLink }) => ({
+  return tutorialsData.tutorials.map(({ rulesLink }) => ({
     slug: rulesLink.href.split("/").pop() as string,
   }));
 }
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
+
+const cssTutorial = tutorialsData.tutorials.find(
+  ({ rulesLink }) => rulesLink.href === "/tutorials/state-of-css-2026"
+);
 
 export async function generateMetadata({
   params,
@@ -33,6 +36,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  if (cssTutorial?.rulesLink.href === `/tutorials/${slug}`) {
+    return { title: cssTutorial.title, description: cssTutorial.description };
+  }
   const filePath = join(contentDir, `${slug}.json`);
   if (!existsSync(filePath)) return {};
   const { metadata } = JSON.parse(readFileSync(filePath, "utf-8")) as Tutorial;
@@ -45,10 +51,13 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
 
   const filePath = join(contentDir, `${slug}.json`);
+  if (cssTutorial?.rulesLink.href === `/tutorials/${slug}`) {
+    return <CssLab title={cssTutorial.title} video={cssTutorial.youTubeLink?.href} />;
+  }
   if (!existsSync(filePath)) notFound();
 
   const tutorial = JSON.parse(readFileSync(filePath, "utf-8")) as Tutorial;
-  const { metadata, rules, checklist, demos } = tutorial;
+  const { metadata, rules, checklist, demos = [] } = tutorial;
 
   const resolvedDemos = await Promise.all(
     demos.map(async ({ component, ...meta }) => {
@@ -64,14 +73,16 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {/* ── Content ── */}
       <div className="container">
         {/* Rules accordion */}
-        <section aria-labelledby="rules-h" className="section__intro">
-          <SectionHeading
-            id="rules-h"
-            heading="The Rules"
-            subheading="Click any rule to expand it. Tags show which W3C WAI section it covers."
-          />
-          <Accordion rules={rules} />
-        </section>
+        {!!rules?.length && (
+          <section aria-labelledby="rules-h" className="section__intro">
+            <SectionHeading
+              id="rules-h"
+              heading="The Rules"
+              subheading="Click any rule to expand it. Tags show which W3C WAI section it covers."
+            />
+            <Accordion rules={rules} />
+          </section>
+        )}
 
         {/* Demo sections — driven by the demos array in the JSON */}
         {resolvedDemos.map(({ Component, dividerLabel, heading, description, card }) => {
@@ -101,31 +112,35 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         })}
 
         {/* Checklist */}
-        <Divider label="Full ARIA Checklist" />
-        <section aria-labelledby="check-h">
-          <SectionHeading
-            id="check-h"
-            heading="Full ARIA Checklist"
-            subheading="Every rule from this tutorial, mapped to the pattern it covers."
-          />
-          <ul
-            style={{
-              margin: 0,
-              padding: 0,
-              listStyle: "none",
-              display: "flex",
-              flexDirection: "column",
-              gap: 8,
-              fontFamily: "var(--font-body)",
-              fontSize: 14,
-              color: "var(--ink)",
-            }}
-          >
-            {checklist.map(({ item }) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
+        {!!checklist?.length && (
+          <>
+            <Divider label="Full ARIA Checklist" />
+            <section aria-labelledby="check-h">
+              <SectionHeading
+                id="check-h"
+                heading="Full ARIA Checklist"
+                subheading="Every rule from this tutorial, mapped to the pattern it covers."
+              />
+              <ul
+                style={{
+                  margin: 0,
+                  padding: 0,
+                  listStyle: "none",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 8,
+                  fontFamily: "var(--font-body)",
+                  fontSize: 14,
+                  color: "var(--ink)",
+                }}
+              >
+                {checklist.map(({ item }) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+          </>
+        )}
       </div>
     </div>
   );

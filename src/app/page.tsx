@@ -149,7 +149,7 @@ export default function Home() {
                         href={tutorial.rulesLink.href}
                         aria-label={tutorial.rulesLink.ariaLabel}
                       >
-                        Read The Rules
+                        {tutorial.rulesLink.label ?? "Read The Rules"}
                       </a>
                       {tutorial.youTubeLink && (
                         <a
