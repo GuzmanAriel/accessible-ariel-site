@@ -1,6 +1,17 @@
 {
   "tutorials": [
     {
+      "title": "The State of JavaScript 2026",
+      "description": "Find three products, rescue a missing Christmas and keep a 16-digit order ID intact. Try six JavaScript features with interactive demos and copyable code.",
+      "icon": "fa-brands fa-js",
+      "rulesLink": {
+        "href": "/tutorials/state-of-js-2026",
+        "ariaLabel": "Explore the six State of JavaScript 2026 demos",
+        "label": "Explore Demos"
+      },
+      "youTubeLink": null
+    },
+    {
       "title": "The State of CSS 2026",
       "description": "Resize a card, test your own colors, and make a popover flip. Try six modern CSS features with interactive demos and copyable HTML and CSS.",
       "icon": "fa-brands fa-css3-alt",

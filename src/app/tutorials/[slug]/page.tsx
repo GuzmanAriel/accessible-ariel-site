@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import type { ComponentType } from "react";
 
 import type { Tutorial } from "@/types/tutorial";
+import JsLab from "@/components/js-lab/JsLab";
 import CssLab from "@/components/css-lab/CssLab";
 import tutorialsData from "@/content/tutorials.json";
 import Accordion from "@/components/Accordion";
@@ -26,6 +27,9 @@ export function generateStaticParams() {
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 
+const jsTutorial = tutorialsData.tutorials.find(
+  ({ rulesLink }) => rulesLink.href === "/tutorials/state-of-js-2026"
+);
 const cssTutorial = tutorialsData.tutorials.find(
   ({ rulesLink }) => rulesLink.href === "/tutorials/state-of-css-2026"
 );
@@ -36,8 +40,11 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  if (cssTutorial?.rulesLink.href === `/tutorials/${slug}`) {
-    return { title: cssTutorial.title, description: cssTutorial.description };
+  const lab = [cssTutorial, jsTutorial].find(
+    (tutorial) => tutorial?.rulesLink.href === `/tutorials/${slug}`
+  );
+  if (lab) {
+    return { title: lab.title, description: lab.description };
   }
   const filePath = join(contentDir, `${slug}.json`);
   if (!existsSync(filePath)) return {};
@@ -53,6 +60,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const filePath = join(contentDir, `${slug}.json`);
   if (cssTutorial?.rulesLink.href === `/tutorials/${slug}`) {
     return <CssLab title={cssTutorial.title} video={cssTutorial.youTubeLink?.href} />;
+  }
+  if (jsTutorial?.rulesLink.href === `/tutorials/${slug}`) {
+    return <JsLab title={jsTutorial.title} video={jsTutorial.youTubeLink?.href} />;
   }
   if (!existsSync(filePath)) notFound();
 

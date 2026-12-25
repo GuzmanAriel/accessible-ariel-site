@@ -1,0 +1,113 @@
+.box {
+  margin-bottom: 1rem;
+  button:disabled,
+  select:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  label {
+    flex-wrap: wrap;
+    max-width: 100%;
+    font-weight: 700;
+  }
+  input[type="date"],
+  select {
+    max-width: 100%;
+    min-width: 0;
+    font-size: 1rem;
+    color: var(--secondary-blue);
+  }
+  input[type="date"] {
+    padding: 0.55rem 0.9rem;
+    border-radius: 2rem;
+    border: 1px solid var(--brand-blue);
+    min-height: 44px;
+    background: white;
+  }
+}
+.controls,
+.row {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.row {
+  justify-content: space-between;
+  margin: 0;
+  border-top: 1px solid var(--border);
+  padding: 0.5rem 0;
+}
+.tiles {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr));
+  margin-bottom: 1rem;
+  > div,
+  button {
+    border: 1px solid var(--border);
+    border-radius: 0.85rem;
+    text-align: center;
+    padding: 0.7rem 0.35rem;
+    font-weight: bold;
+  }
+  span {
+    display: block;
+    font-size: 2rem;
+    line-height: 1.6;
+  }
+  small {
+    display: block;
+    font-weight: 500;
+  }
+  [data-hit="true"] {
+    background: var(--brand-yellow);
+    border-color: var(--ink);
+  }
+}
+.output {
+  background: var(--brand-cream);
+  padding: 1rem 1.2rem;
+  border-radius: 0.85rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.75;
+  font-variant-numeric: tabular-nums;
+  strong {
+    display: block;
+    color: var(--secondary-blue);
+    font-size: 1.16rem;
+  }
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 1rem;
+}
+
+.page section h2 {
+  font-size: clamp(1.25rem, 6.2vw, 2.25rem);
+}
+.page header h1 {
+  text-wrap: balance;
+}
+@media (max-width: 450px) {
+  .page header h1 {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tiles [data-hit="true"] {
+    animation: match 0.38s ease-out backwards;
+  }
+  @keyframes match {
+    from {
+      transform: translateY(4px);
+      background: white;
+    }
+    to {
+      transform: translateY(0);
+      background: var(--brand-yellow);
+    }
+  }
+}
