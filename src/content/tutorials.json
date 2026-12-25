@@ -20,7 +20,10 @@
         "ariaLabel": "Explore the six State of CSS 2026 demos",
         "label": "Explore Demos"
       },
-      "youTubeLink": null
+      "youTubeLink": {
+        "href": "https://www.youtube.com/watch?v=_C7D_U2yH9o",
+        "ariaLabel": "Watch The State of CSS 2026 on YouTube, opens in a new tab"
+      }
     },
     {
       "title": "10 ARIA Attributes You'll Use Most in Forms",
